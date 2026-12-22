@@ -1,51 +1,51 @@
-# Catálogos para agentes
+# Catálogos para agentes (catalogs for agents)
 
 **Demo:** https://catalogos-para-agentes.vercel.app
 
-Convierte la lista de precios de un negocio en un servidor [MCP](https://modelcontextprotocol.io). Con esa dirección, Claude u otro agente puede preguntar precios, revisar existencias y apartar productos.
+Turns a business's price list into an [MCP](https://modelcontextprotocol.io) server. With that address, Claude or another agent can ask for prices, check stock and reserve products. The interface and the tools are in Spanish.
 
-Lee:
+It reads:
 
-- Excel (`.xlsx`) y CSV
-- Google Sheets publicado como CSV, que se vuelve a leer cada 5 minutos
-- El catálogo de WhatsApp Business, en el formato de Meta Commerce Manager o bajado por su API
+- Excel (`.xlsx`) and CSV
+- Google Sheets published as CSV, re-read every 5 minutes
+- The WhatsApp Business catalog, in Meta Commerce Manager format or downloaded through its API
 
-Los tres negocios incluidos son **inventados**: una panadería (CSV), una ferretería (Excel) y una tienda de ropa (formato de WhatsApp). No existen, y cada respuesta del servidor lo dice.
+The three included businesses are **made up**: a bakery (CSV), a hardware store (Excel) and a clothing store (WhatsApp format). They do not exist, and every server response says so.
 
-## Empezar
+## Getting started
 
-Necesitas Node 22 o más nuevo.
+You need Node 22 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre http://localhost:3000. Cada negocio tiene su página en `/n/<negocio>` y su servidor MCP en `/n/<negocio>/mcp`.
+Open http://localhost:3000. Each business has its page at `/n/<business>` and its MCP server at `/n/<business>/mcp`.
 
-Para conectarlo a Claude Code:
+To connect it to Claude Code:
 
 ```bash
 claude mcp add --transport http panaderia http://localhost:3000/n/panaderia-la-espiga/mcp
 ```
 
-En Claude, agrega un conector personalizado con la dirección pública del despliegue.
+In Claude, add a custom connector with the deployment's public address.
 
-## Agregar un negocio
+## Add a business
 
-1. Revisa la hoja. Muestra qué columnas se entendieron, cuáles no se van a publicar y qué filas tienen problemas. También está en la web, en `/convertir`, donde el archivo se lee en el navegador y no se sube.
+1. Check the sheet. This shows which columns were understood, which will not be published and which rows have problems. It is also on the web, at `/convertir`, where the file is read in the browser and not uploaded.
 
    ```bash
    npm run catalogo -- revisar mi-lista.xlsx
    ```
 
-2. Crea el negocio.
+2. Create the business.
 
    ```bash
    npm run catalogo -- crear mi-tienda mi-lista.xlsx --nombre "Mi tienda"
    ```
 
-3. Completa `negocios/mi-tienda/negocio.json`:
+3. Fill in `negocios/mi-tienda/negocio.json`. The keys are in Spanish: name, address, opening hours, WhatsApp number, payment methods, delivery, reservations and catalog.
 
    ```json
    {
@@ -60,94 +60,94 @@ En Claude, agrega un conector personalizado con la dirección pública del despl
    }
    ```
 
-   Para una hoja de Google: Archivo > Compartir > Publicar en la web > CSV, y usa `"catalogo": { "url": "https://..." }`.
+   `whatsapp` is 52 followed by the 10 digits, with no spaces. For a Google Sheet: File > Share > Publish to web > CSV, and use `"catalogo": { "url": "https://..." }`.
 
-4. Sube el cambio. Si un catálogo no se puede leer, el despliegue se detiene.
+4. Push the change. If a catalog cannot be read, the deployment stops.
 
-### Desde WhatsApp Business
+### From WhatsApp Business
 
-Hace falta un token de Meta con permiso para leer el catálogo y el id del catálogo:
+You need a Meta token with permission to read the catalog, and the catalog id:
 
 ```bash
 META_TOKEN=... npm run catalogo -- whatsapp mi-tienda --catalogo 1234567890
 ```
 
-Esta importación está probada contra respuestas simuladas, no contra una cuenta real de Meta.
+This import is tested against simulated responses, not against a real Meta account.
 
-### Columnas
+### Columns
 
-Solo se necesita el nombre y otra columna. Se reconocen varios encabezados por campo, por ejemplo `Precio`, `Precio público` o `price`. La lista está en [`src/nucleo/catalogo.ts`](src/nucleo/catalogo.ts).
+Only the name and one other column are required. Several headers are recognized per field, for example `Precio`, `Precio público` or `price`. The list is in [`src/nucleo/catalogo.ts`](src/nucleo/catalogo.ts).
 
-**Lo que no se reconoce no se publica.** Costo y proveedor quedan fuera de las respuestas y del código desplegado. Ojo: el archivo original sí queda en el repositorio. Si el repositorio es público, borra antes esas columnas.
+**Anything not recognized is not published.** Cost and supplier are left out of the responses and of the deployed code. Careful: the original file does stay in the repository. If the repository is public, delete those columns first.
 
-Ante la duda, el catálogo promete de menos: un precio en cero o ilegible queda "a consultar", y si `disponibilidad` y `existencias` se contradicen, gana la que dice que no hay.
+When in doubt, the catalog underpromises: a zero or unreadable price becomes "a consultar" (ask for price), and if `disponibilidad` (availability) and `existencias` (stock) contradict each other, the one that says there is none wins.
 
-## Herramientas MCP
+## MCP tools
 
-| Herramienta | Qué hace |
+| Tool | What it does |
 | --- | --- |
-| `info_negocio` | Dirección, horario, pago, entrega, reglas y categorías |
-| `buscar_productos` | Busca por texto, categoría y precio máximo |
-| `ver_productos` | Precio, unidades libres y variantes de uno o varios SKU |
-| `apartar_producto` | Aparta unidades y entrega un folio. No cobra |
-| `consultar_apartado` | Estado de un folio |
-| `cancelar_apartado` | Cancela y libera las unidades |
+| `info_negocio` | Address, hours, payment, delivery, rules and categories |
+| `buscar_productos` | Searches by text, category and maximum price |
+| `ver_productos` | Price, available units and variants of one or more SKUs |
+| `apartar_producto` | Reserves units and returns a reservation number. It does not charge |
+| `consultar_apartado` | Status of a reservation |
+| `cancelar_apartado` | Cancels and releases the units |
 
-Funciona con la versión 2026-07-28 del protocolo y con los clientes de 2025. También corre en local por stdio:
+It works with version 2026-07-28 of the protocol and with 2025 clients. It also runs locally over stdio:
 
 ```bash
 npm run -s catalogo -- servir mi-lista.xlsx --nombre "Mi tienda"
 ```
 
-## Apartados
+## Reservations
 
-- Se vencen solos y liberan las piezas.
-- Revisar existencias y apartar es un solo paso en Redis, así que dos agentes no se quedan con la misma última pieza.
-- Las existencias salen de la hoja. Al marcar un apartado como entregado sus piezas dejan de estar apartadas, y hay que bajarlas también en la hoja.
-- El negocio los ve en `/n/<negocio>/panel`, con la clave de la variable `CLAVE_PANEL_<NEGOCIO>`. Sin clave, el panel de un negocio real está apagado.
-- Si hay `whatsapp`, el agente entrega una liga para avisar al negocio con el folio. El negocio no recibe avisos automáticos.
+- They expire on their own and release the units.
+- Checking stock and reserving is a single step in Redis, so two agents cannot get the same last unit.
+- Stock comes from the sheet. When a reservation is marked as delivered its units stop being reserved, and they must also be subtracted in the sheet.
+- The business sees them at `/n/<business>/panel`, with the key in the `CLAVE_PANEL_<BUSINESS>` variable. Without a key, the panel of a real business is turned off.
+- If `whatsapp` is set, the agent provides a link to notify the business with the reservation number. The business does not receive automatic notifications.
 
-## Desplegar en Vercel
+## Deploy to Vercel
 
-1. Importa el repositorio en Vercel. No hay que cambiar ningún ajuste.
-2. Para apartados de verdad, conecta una base Upstash Redis al proyecto desde Storage. Vercel crea `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
-3. Agrega `CLAVE_PANEL_<NEGOCIO>` por cada negocio real.
-4. Vuelve a desplegar.
+1. Import the repository into Vercel. No settings need to be changed.
+2. For real reservations, connect an Upstash Redis database to the project from Storage. Vercel creates `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+3. Add `CLAVE_PANEL_<BUSINESS>` for each real business.
+4. Redeploy.
 
-**Sin Redis los apartados viven en la memoria de cada instancia**: se pierden y pueden no coincidir entre visitas. Sirve para la demo, no para un negocio. La app lo avisa en cada respuesta.
+**Without Redis, reservations live in each instance's memory**: they get lost and may not match between visits. That is fine for the demo, not for a business. The app warns about it in every response.
 
-## Pruebas
+## Tests
 
 ```bash
-npm test                                             # unitarias
-npm run build && npm run test:e2e                    # app compilada, con el cliente oficial de MCP
-URL_BASE=https://... npm run test:e2e                # contra un despliegue
+npm test                                             # unit tests
+npm run build && npm run test:e2e                    # built app, with the official MCP client
+URL_BASE=https://... npm run test:e2e                # against a deployment
 ```
 
-Las pruebas del almacén usan un Redis real si `redis-server` está instalado; si no, esa parte se salta.
+The storage tests use a real Redis if `redis-server` is installed; otherwise that part is skipped.
 
-## Límites
+## Limits
 
-- Quien conozca la dirección puede consultar el catálogo y apartar, sin cuenta. Lo acotan el máximo por apartado, el máximo de apartados activos por negocio y el vencimiento.
-- Agregar un negocio requiere subir archivos al repositorio. No hay registro por web.
-- Un catálogo admite hasta 20,000 productos.
+- Anyone who knows the address can query the catalog and reserve, without an account. This is bounded by the maximum per reservation, the maximum number of active reservations per business and the expiry.
+- Adding a business requires pushing files to the repository. There is no web sign-up.
+- A catalog holds up to 20,000 products.
 
-## Pendiente
+## Pending
 
-- Probar la importación con una cuenta real de WhatsApp Business.
+- Test the import with a real WhatsApp Business account.
 
-## Estructura
+## Structure
 
 ```
-negocios/        un directorio por negocio: negocio.json y su catálogo
-src/nucleo/      leer, normalizar y buscar (sin dependencias del servidor)
-src/almacen/     apartados: en memoria y en Redis
-src/servidor/    herramientas MCP, hojas en línea y acceso al panel
-src/app/, src/ui páginas y rutas
-scripts/         compilar catálogos y línea de comandos
-pruebas/         unitarias y de punta a punta
+negocios/        one directory per business: negocio.json and its catalog
+src/nucleo/      read, normalize and search (no server dependencies)
+src/almacen/     reservations: in memory and in Redis
+src/servidor/    MCP tools, online sheets and panel access
+src/app/, src/ui pages and routes
+scripts/         catalog build and command line
+pruebas/         unit and end-to-end tests
 ```
 
-## Licencia
+## License
 
 [MIT](LICENSE)
