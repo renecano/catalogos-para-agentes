@@ -2,6 +2,7 @@
   "name": "catalogos-para-agentes",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Convierte el catálogo de un negocio (Excel, CSV, Google Sheets o WhatsApp) en un servidor MCP que cualquier agente puede consultar.",
   "engines": {

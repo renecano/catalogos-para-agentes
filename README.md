@@ -1,5 +1,7 @@
 # Catálogos para agentes
 
+**Demo:** https://catalogos-para-agentes.vercel.app
+
 Convierte la lista de precios de un negocio en un servidor [MCP](https://modelcontextprotocol.io). Con esa dirección, Claude u otro agente puede preguntar precios, revisar existencias y apartar productos.
 
 Lee:
@@ -134,7 +136,6 @@ Las pruebas del almacén usan un Redis real si `redis-server` está instalado; s
 
 - Probarlo con tres negocios reales de Metepec.
 - Probar la importación con una cuenta real de WhatsApp Business.
-- Elegir licencia antes de hacerlo público.
 
 ## Estructura
 
@@ -147,3 +148,7 @@ src/app/, src/ui páginas y rutas
 scripts/         compilar catálogos y línea de comandos
 pruebas/         unitarias y de punta a punta
 ```
+
+## Licencia
+
+[MIT](LICENSE)
