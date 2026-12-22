@@ -10,7 +10,7 @@ Lee:
 - Google Sheets publicado como CSV, que se vuelve a leer cada 5 minutos
 - El catálogo de WhatsApp Business, en el formato de Meta Commerce Manager o bajado por su API
 
-Los tres negocios incluidos son **inventados**: una panadería (CSV), una ferretería (Excel) y una tienda de ropa (formato de WhatsApp).
+Los tres negocios incluidos son **inventados**: una panadería (CSV), una ferretería (Excel) y una tienda de ropa (formato de WhatsApp). No existen, y cada respuesta del servidor lo dice.
 
 ## Empezar
 
@@ -134,7 +134,6 @@ Las pruebas del almacén usan un Redis real si `redis-server` está instalado; s
 
 ## Pendiente
 
-- Probarlo con tres negocios reales de Metepec.
 - Probar la importación con una cuenta real de WhatsApp Business.
 
 ## Estructura
