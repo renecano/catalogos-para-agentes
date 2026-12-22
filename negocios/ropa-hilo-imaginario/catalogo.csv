@@ -1,0 +1,16 @@
+id,title,description,availability,condition,price,sale_price,brand,item_group_id,color,size,product_type,quantity_to_sell_on_facebook,status
+PLAYERA-NEG-CH,Playera de algodón,"Cuello redondo, corte recto",in stock,new,219.00 MXN,179.00 MXN,Hilo Imaginario,PLAYERA,Negro,CH,Playeras,6,active
+PLAYERA-NEG-M,Playera de algodón,"Cuello redondo, corte recto",in stock,new,219.00 MXN,179.00 MXN,Hilo Imaginario,PLAYERA,Negro,M,Playeras,9,active
+PLAYERA-NEG-G,Playera de algodón,"Cuello redondo, corte recto",in stock,new,219.00 MXN,179.00 MXN,Hilo Imaginario,PLAYERA,Negro,G,Playeras,3,active
+PLAYERA-BLA-CH,Playera de algodón,"Cuello redondo, corte recto",out of stock,new,219.00 MXN,179.00 MXN,Hilo Imaginario,PLAYERA,Blanco,CH,Playeras,0,active
+PLAYERA-BLA-M,Playera de algodón,"Cuello redondo, corte recto",in stock,new,219.00 MXN,179.00 MXN,Hilo Imaginario,PLAYERA,Blanco,M,Playeras,4,active
+PLAYERA-BLA-G,Playera de algodón,"Cuello redondo, corte recto",in stock,new,219.00 MXN,179.00 MXN,Hilo Imaginario,PLAYERA,Blanco,G,Playeras,7,active
+SUDADERA-GRI-M,Sudadera con capucha,Algodón afelpado con bolsa al frente,in stock,new,549.00 MXN,,Hilo Imaginario,SUDADERA,Gris,M,Sudaderas,5,active
+SUDADERA-GRI-G,Sudadera con capucha,Algodón afelpado con bolsa al frente,in stock,new,549.00 MXN,,Hilo Imaginario,SUDADERA,Gris,G,Sudaderas,2,active
+SUDADERA-VIN-M,Sudadera con capucha,Algodón afelpado con bolsa al frente,in stock,new,549.00 MXN,,Hilo Imaginario,SUDADERA,Vino,M,Sudaderas,1,active
+SUDADERA-VIN-G,Sudadera con capucha,Algodón afelpado con bolsa al frente,in stock,new,549.00 MXN,,Hilo Imaginario,SUDADERA,Vino,G,Sudaderas,8,active
+PANTALON-AZU-28,Pantalón de mezclilla,"Corte recto, tiro medio",in stock,new,629.00 MXN,,Hilo Imaginario,PANTALON,Azul,28,Pantalones,3,active
+PANTALON-AZU-30,Pantalón de mezclilla,"Corte recto, tiro medio",out of stock,new,629.00 MXN,,Hilo Imaginario,PANTALON,Azul,30,Pantalones,0,active
+PANTALON-AZU-32,Pantalón de mezclilla,"Corte recto, tiro medio",in stock,new,629.00 MXN,,Hilo Imaginario,PANTALON,Azul,32,Pantalones,6,active
+PANTALON-AZU-34,Pantalón de mezclilla,"Corte recto, tiro medio",in stock,new,629.00 MXN,,Hilo Imaginario,PANTALON,Azul,34,Pantalones,4,active
+CALCETIN-NEG-UNI,"Calcetines lisos, 3 pares",Algodón con elastano,in stock,new,99.00 MXN,,Hilo Imaginario,CALCETIN,Negro,Unitalla,Accesorios,25,active

@@ -1,0 +1,11 @@
+{
+  "nombre": "Panadería La Espiga",
+  "descripcion": "Pan dulce, bolillo y pasteles por encargo.",
+  "ficticio": true,
+  "direccion": "Calle Inventada 12, Pueblo Ejemplo",
+  "horario": "Lunes a sábado de 7:00 a 21:00, domingo de 8:00 a 14:00",
+  "formasDePago": ["Efectivo", "Transferencia"],
+  "entrega": "Solo para recoger en la tienda",
+  "apartados": { "minutos": 120, "maxUnidades": 24, "nota": "El pan apartado se entrega hasta las 20:30." },
+  "catalogo": { "archivo": "catalogo.csv" }
+}

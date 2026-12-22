@@ -1,0 +1,102 @@
+/* La referencia son las cartulinas fosforescentes de los puestos: papel blanco,
+   tinta negra y el color solo donde hay un precio o algo que tocar. */
+:root {
+  --tinta: #14130f;
+  --tenue: #5d5b53;
+  --linea: #d9d8d2;
+  --limon: #f4f51c;
+  --rosa: #ff8fc4;
+  --verde: #7ff28a;
+  --rojo: #b3161b;
+  --titulo: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --texto: "Instrument Sans Variable", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 400 1.0625rem/1.55 var(--texto); }
+.ancho { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+section.ancho { padding-block: 2.5rem; }
+h1, h2 { overflow-wrap: break-word; font-family: var(--titulo); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; }
+h2.chico { font-size: 1.25rem; margin-top: 2rem; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 0.2em; }
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem; z-index: 1; }
+.tenue { color: var(--tenue); }
+.rechazo { color: var(--rojo); }
+
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem; }
+.marca { font-family: var(--titulo); font-weight: 700; text-decoration: none; }
+.pie { border-top: 1px solid var(--linea); padding-block: 1.5rem 3rem; margin-top: 2rem; color: var(--tenue); font-size: 0.9375rem; }
+
+.portada { display: grid; gap: 2.5rem; align-items: start; }
+.entrada { font-size: 1.1875rem; }
+.portada > *, .dos > * { min-width: 0; }
+.dos { display: grid; gap: 1rem 4rem; }
+@media (min-width: 56rem) {
+  .portada { grid-template-columns: 1fr 1fr; gap: 4rem; padding-block: 3.5rem; }
+  .dos { grid-template-columns: 1fr 1fr; }
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.boton { display: inline-block; background: var(--tinta); color: #fff; border: 0; padding: 0.7rem 1.2rem; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #3a382f; }
+.boton:disabled { background: var(--linea); color: var(--tenue); cursor: not-allowed; }
+.boton.claro { background: #fff; color: var(--tinta); border: 1.5px solid var(--tinta); }
+
+.mostrador { border: 1.5px solid var(--tinta); }
+.puestos { display: flex; flex-wrap: wrap; border-bottom: 1.5px solid var(--tinta); }
+.puestos button { flex: 1 1 auto; background: #fff; border: 0; padding: 0.7rem 0.9rem; font-size: 0.9375rem; font-weight: 600; }
+.puestos button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.preguntas { display: grid; gap: 0.5rem; padding: 1.25rem; }
+.preguntas button { text-align: left; background: #fff; border: 1px solid var(--linea); padding: 0.65rem 0.9rem; }
+.preguntas button:hover { border-color: var(--tinta); }
+.preguntas button[aria-pressed="true"] { background: var(--limon); border-color: var(--tinta); }
+.recibo { padding: 0 1.25rem; min-height: 15rem; }
+.recibo .rotulo { font-size: 0.875rem; color: var(--tenue); margin: 0 0 0.25rem; }
+.recibo pre { margin: 0 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 20rem; overflow: auto; }
+.nota { margin: 0; padding: 0.9rem 1.25rem; border-top: 1px solid var(--linea); font-size: 0.875rem; color: var(--tenue); max-width: none; }
+
+.cartulinas { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.cartulina { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; text-decoration: none; background: var(--limon); transition: transform 0.15s; }
+.cartulina:nth-child(2) { background: var(--rosa); }
+.cartulina:nth-child(3) { background: var(--verde); }
+.cartulina:hover { transform: rotate(-1deg); }
+.cartel-negocio { font-weight: 600; }
+.cartel-precio { font: 800 clamp(3rem, 2rem + 3vw, 4.25rem)/1 var(--titulo); letter-spacing: -0.04em; margin-top: auto; }
+.cartel-precio small { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.2; letter-spacing: 0; margin-bottom: 0.35rem; }
+@media (prefers-reduced-motion: reduce) { .cartulina { transition: none; } .cartulina:hover { transform: none; } }
+
+.lista dt { font-weight: 700; }
+.lista dd { margin: 0 0 1rem; max-width: 52ch; }
+.sello { background: var(--limon); display: inline-block; padding: 0.3rem 0.7rem; font-weight: 600; }
+.datos { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; margin: 0; }
+.datos dt { color: var(--tenue); }
+.datos dd { margin: 0; }
+.copiar { display: flex; border: 1px solid var(--linea); margin-bottom: 1rem; }
+.copiar code { flex: 1; min-width: 0; padding: 0.6rem 0.8rem; overflow-x: auto; white-space: nowrap; }
+.copiar button { border: 0; border-left: 1px solid var(--linea); background: #fff; padding: 0 1rem; font-weight: 600; font-size: 0.9375rem; }
+.copiar button:hover { background: var(--limon); }
+
+.tabla { overflow-x: auto; }
+.soltar ~ h2, .tabla + h2 { margin-top: 2.5rem; }
+.soltar ~ .dos { margin-top: 2rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9688rem; }
+th, td { text-align: left; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { border-bottom-color: var(--tinta); white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td code { white-space: nowrap; }
+.acciones { white-space: nowrap; }
+.acciones button { background: #fff; border: 1px solid var(--tinta); padding: 0.25rem 0.6rem; margin-right: 0.4rem; }
+
+.soltar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; justify-items: start; border: 2px dashed var(--tinta); padding: 2rem 1.5rem; font-weight: 600; margin-bottom: 1rem; }
+.soltar input { font-weight: 400; max-width: 100%; }
+.columnas { padding-left: 1.1rem; margin: 0 0 1rem; }
+.campo, .clave { display: grid; gap: 0.35rem; max-width: 26rem; font-weight: 600; margin-bottom: 1.25rem; justify-items: start; }
+.campo input, .clave input { width: 100%; border: 1.5px solid var(--tinta); padding: 0.6rem 0.8rem; font-weight: 400; }
+.pasos li { margin-bottom: 0.75rem; }

@@ -1,0 +1,11 @@
+{
+  "nombre": "Hilo Imaginario",
+  "descripcion": "Ropa básica de algodón. El catálogo usa el formato de WhatsApp Business.",
+  "ficticio": true,
+  "direccion": "Plaza Ficticia, local 8, Pueblo Ejemplo",
+  "horario": "Martes a domingo de 11:00 a 20:00",
+  "formasDePago": ["Efectivo", "Tarjeta"],
+  "entrega": "Recoger en tienda o envío nacional",
+  "apartados": { "minutos": 2880, "maxUnidades": 5 },
+  "catalogo": { "archivo": "catalogo.csv" }
+}

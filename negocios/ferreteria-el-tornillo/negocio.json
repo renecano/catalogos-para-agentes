@@ -1,0 +1,11 @@
+{
+  "nombre": "Ferretería El Tornillo",
+  "descripcion": "Herramienta, plomería, electricidad y pintura.",
+  "ficticio": true,
+  "direccion": "Avenida de Mentiras 340, Pueblo Ejemplo",
+  "horario": "Lunes a viernes de 8:00 a 19:00, sábado de 8:00 a 15:00",
+  "formasDePago": ["Efectivo", "Tarjeta", "Transferencia"],
+  "entrega": "Entrega local en compras mayores a $1,500",
+  "apartados": { "minutos": 1440, "maxUnidades": 50 },
+  "catalogo": { "archivo": "catalogo.xlsx" }
+}

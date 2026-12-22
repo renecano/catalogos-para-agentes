@@ -1,0 +1,15 @@
+Código,Producto,Descripción,Precio,Existencias,Categoría,Unidad,Costo
+PAN-01,Concha de vainilla,Pan dulce con cubierta de azúcar sabor vainilla,$14.00,36,Pan dulce,pieza,5.20
+PAN-02,Concha de chocolate,Pan dulce con cubierta de azúcar sabor chocolate,$14.00,28,Pan dulce,pieza,5.40
+PAN-03,Cuerno de mantequilla,Hojaldrado,$18.50,15,Pan dulce,pieza,7.10
+PAN-04,Oreja,Hojaldre crujiente con azúcar,$16.00,0,Pan dulce,pieza,6.00
+PAN-05,Puerquito de piloncillo,Con canela y piloncillo,$15.00,20,Pan dulce,pieza,5.80
+PAN-06,Empanada de piña,Rellena de mermelada de piña,$17.00,12,Pan dulce,pieza,6.30
+PAN-10,Bolillo,Recién horneado cada 3 horas,$3.50,150,Pan blanco,pieza,1.40
+PAN-11,Telera,Para tortas,$4.00,90,Pan blanco,pieza,1.60
+PAN-12,Pan de caja integral,Con avena y linaza,$62.00,8,Pan blanco,pieza,28.00
+PAS-01,Pastel de tres leches,Para 10 personas. Se pide con dos días,$420.00,sobre pedido,Pasteles,pieza,190.00
+PAS-02,Pastel de chocolate,Para 10 personas. Se pide con dos días,$450.00,sobre pedido,Pasteles,pieza,205.00
+PAS-03,Rebanada de pastel del día,Pregunta el sabor,$48.00,6,Pasteles,rebanada,19.00
+BEB-01,Café de olla,Con canela y piloncillo,$25.00,sí,Bebidas,vaso,7.00
+BEB-02,Chocolate caliente,Con leche,$32.00,sí,Bebidas,vaso,11.00
